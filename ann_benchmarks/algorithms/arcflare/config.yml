@@ -9,8 +9,8 @@ float:
     run_groups:
       HNSW-SQ4U-M16:
         arg_groups:
-        - {m: 16, ef_construction: 400, quantization: sq4u, m0: 32, upper_m: 16, pca_dim: -1,
-          reorder_mode: gorder, k_clusters: 32}
+        - {m: 16, ef_construction: 400, quantization: sq4u, m0: 32, pca_dim: -1,
+          reorder_mode: gorder}
         query_args:
         - - {ef: 12, rerank_n: 12}
           - {ef: 14, rerank_n: 16}
@@ -25,8 +25,8 @@ float:
           - {ef: 120, rerank_n: 56}
       HNSW-SQ4U-M24:
         arg_groups:
-        - {m: 24, ef_construction: 400, quantization: sq4u, m0: 48, upper_m: 16, pca_dim: -1,
-          reorder_mode: gorder, k_clusters: 32}
+        - {m: 24, ef_construction: 400, quantization: sq4u, m0: 48, pca_dim: -1,
+          reorder_mode: gorder}
         query_args:
         - - {ef: 16, rerank_n: 16}
           - {ef: 24, rerank_n: 24}
@@ -39,8 +39,8 @@ float:
           - {ef: 160, rerank_n: 64}
       HNSW-SQ4U-M32:
         arg_groups:
-        - {m: 32, ef_construction: 400, quantization: sq4u, m0: 64, upper_m: 16, pca_dim: -1,
-          reorder_mode: gorder, k_clusters: 32}
+        - {m: 32, ef_construction: 400, quantization: sq4u, m0: 64, pca_dim: -1,
+          reorder_mode: gorder}
         query_args:
         - - {ef: 16, rerank_n: 16}
           - {ef: 20, rerank_n: 20}
@@ -62,16 +62,16 @@ float:
           - {ef: 1024, rerank_n: 320}
       HNSW-SQ4U-M32-MIXED42B:
         arg_groups:
-        - {m: 32, ef_construction: 400, quantization: sq4u, m0: 64, upper_m: 16, pca_dim: 0,
-          reorder_mode: gorder, k_clusters: 32, emeans_clusters: 256, sq4u_layout: mixed42b}
+        - {m: 32, ef_construction: 400, quantization: sq4u, m0: 64, pca_dim: 0,
+          reorder_mode: gorder, emeans_clusters: 256, sq4u_layout: mixed42b}
         query_args:
         - - {ef: 48, rerank_n: 40}
           - {ef: 64, rerank_n: 48}
           - {ef: 80, rerank_n: 48}
       HNSW-SQ4U-M32-REF1:
         arg_groups:
-        - {m: 32, ef_construction: 400, quantization: sq4u, m0: 64, upper_m: 16, alpha: 1.08,
-          pca_dim: 0, reorder_mode: gorder, k_clusters: 32, emeans_clusters: 256,
+        - {m: 32, ef_construction: 400, quantization: sq4u, m0: 64, alpha: 1.08,
+          pca_dim: 0, reorder_mode: gorder, emeans_clusters: 256,
           shuffle_order: true, refine_passes: 1, refine_alpha: 1.15}
         query_args:
         - - {ef: 64, rerank_n: 64}
@@ -85,8 +85,8 @@ float:
           - {ef: 512, rerank_n: 384}
       HNSW-SQ4U-M48:
         arg_groups:
-        - {m: 48, ef_construction: 400, quantization: sq4u, m0: 96, upper_m: 16, pca_dim: 0,
-          reorder_mode: gorder, k_clusters: 32}
+        - {m: 48, ef_construction: 400, quantization: sq4u, m0: 96, pca_dim: 0,
+          reorder_mode: gorder}
         query_args:
         - - {ef: 120, rerank_n: 64}
           - {ef: 240, rerank_n: 96}
@@ -102,8 +102,8 @@ float:
           - {ef: 2048, rerank_n: 640}
       HNSW-SQ4U-M48-REF1:
         arg_groups:
-        - {m: 48, ef_construction: 400, quantization: sq4u, m0: 96, upper_m: 16, alpha: 1.08,
-          pca_dim: 0, reorder_mode: gorder, k_clusters: 32, emeans_clusters: 256,
+        - {m: 48, ef_construction: 400, quantization: sq4u, m0: 96, alpha: 1.08,
+          pca_dim: 0, reorder_mode: gorder, emeans_clusters: 256,
           shuffle_order: true, refine_passes: 1, refine_alpha: 1.15}
         query_args:
         - - {ef: 128, rerank_n: 128}
@@ -118,8 +118,8 @@ float:
     run_groups:
       HNSW-SQ4U-M24:
         arg_groups:
-        - {m: 24, ef_construction: 400, quantization: sq4u, m0: 48, upper_m: 16, pca_dim: -1,
-          reorder_mode: gorder, k_clusters: 32}
+        - {m: 24, ef_construction: 400, quantization: sq4u, m0: 48, pca_dim: -1,
+          reorder_mode: gorder}
         query_args:
         - - {ef: 16, rerank_n: 16}
           - {ef: 22, rerank_n: 20}
@@ -133,8 +133,8 @@ float:
           - {ef: 200, rerank_n: 64}
       HNSW-SQ4U-M32:
         arg_groups:
-        - {m: 32, ef_construction: 400, quantization: sq4u, m0: 64, upper_m: 16, pca_dim: -1,
-          reorder_mode: gorder, k_clusters: 32}
+        - {m: 32, ef_construction: 400, quantization: sq4u, m0: 64, pca_dim: -1,
+          reorder_mode: gorder}
         query_args:
         - - {ef: 8, rerank_n: -1}
           - {ef: 10, rerank_n: -1}
@@ -150,11 +150,6 @@ float:
           - {ef: 80, rerank_n: 48}
           - {ef: 120, rerank_n: 56}
           - {ef: 200, rerank_n: 64}
-          - {ef: 320, rerank_n: 80}
-          - {ef: 480, rerank_n: 128}
-          - {ef: 720, rerank_n: 192}
-          - {ef: 1024, rerank_n: 256}
-          - {ef: 1400, rerank_n: 320}
           - {ef: 64, rerank_n: 48, term_eps: 0.10}
           - {ef: 120, rerank_n: 64, term_eps: 0.10}
           - {ef: 200, rerank_n: 96, term_eps: 0.15}
@@ -162,66 +157,52 @@ float:
           - {ef: 320, rerank_n: 128, term_eps: 0.15}
       HNSW-SQ4U-M32-MIXED42B:
         arg_groups:
-        - {m: 32, ef_construction: 400, quantization: sq4u, m0: 64, upper_m: 16, pca_dim: 0,
-          reorder_mode: gorder, k_clusters: 32, emeans_clusters: 256, sq4u_layout: mixed42b}
+        - {m: 32, ef_construction: 400, quantization: sq4u, m0: 64, pca_dim: 0,
+          reorder_mode: gorder, emeans_clusters: 256, sq4u_layout: mixed42b}
         query_args:
         - - {ef: 10, rerank_n: -1}
           - {ef: 16, rerank_n: 16}
           - {ef: 32, rerank_n: 32}
           - {ef: 64, rerank_n: 64}
-      HNSW-SQ4U-M48:
-        arg_groups:
-        - {m: 48, ef_construction: 400, quantization: sq4u, m0: 96, upper_m: 16, pca_dim: 0,
-          reorder_mode: gorder, k_clusters: 32}
-        query_args:
-        - - {ef: 200, rerank_n: 48, term_eps: 0.10}
-          - {ef: 200, rerank_n: 48, term_eps: 0.12}
-          - {ef: 200, rerank_n: 48, term_eps: 0.15}
-          - {ef: 200, rerank_n: 64, term_eps: 0.12}
-          - {ef: 280, rerank_n: 48, term_eps: 0.15}
-          - {ef: 320, rerank_n: 96, term_eps: 0.12}
-          - {ef: 320, rerank_n: 96, term_eps: 0.15}
-          - {ef: 480, rerank_n: 64, term_eps: 0.15}
-          - {ef: 480, rerank_n: 64, term_eps: 0.20}
-          - {ef: 480, rerank_n: 128, term_eps: 0.12}
-          - {ef: 480, rerank_n: 128, term_eps: 0.15}
-          - {ef: 640, rerank_n: 64, term_eps: 0.20}
-          - {ef: 640, rerank_n: 128, term_eps: 0.12}
-          - {ef: 640, rerank_n: 128, term_eps: 0.15}
-          - {ef: 900, rerank_n: 160, term_eps: 0.15}
-          - {ef: 160, rerank_n: 80}
-          - {ef: 320, rerank_n: 128}
-          - {ef: 480, rerank_n: 160}
-          - {ef: 720, rerank_n: 224}
-          - {ef: 1024, rerank_n: 256}
-          - {ef: 1400, rerank_n: 320}
-          - {ef: 1400, rerank_n: 384}
-          - {ef: 2400, rerank_n: 640}
-          - {ef: 3200, rerank_n: 768}
       HNSW-SQ4U-M48-EM256:
         arg_groups:
-        - {m: 48, ef_construction: 400, quantization: sq4u, m0: 96, upper_m: 16, pca_dim: 0,
-          reorder_mode: gorder, k_clusters: 32, emeans_clusters: 256}
-        query_args: &sq4u-m48-em256-queries
+        - {m: 48, ef_construction: 400, quantization: sq4u, m0: 96, pca_dim: 0,
+          reorder_mode: gorder, emeans_clusters: 256}
+        query_args:
         - - {ef: 128, rerank_n: 36, term_eps: 0.08}
           - {ef: 160, rerank_n: 40, term_eps: 0.10}
           - {ef: 200, rerank_n: 48, term_eps: 0.08}
           - {ef: 200, rerank_n: 48, term_eps: 0.10}
           - {ef: 200, rerank_n: 48, term_eps: 0.12}
           - {ef: 200, rerank_n: 48, term_eps: 0.15}
+          - {ef: 200, rerank_n: 64, term_eps: 0.12}
           - {ef: 240, rerank_n: 56, term_eps: 0.15}
+          - {ef: 280, rerank_n: 48, term_eps: 0.15}
           - {ef: 320, rerank_n: 64, term_eps: 0.18}
           - {ef: 320, rerank_n: 96, term_eps: 0.10}
+          - {ef: 320, rerank_n: 96, term_eps: 0.12}
+          - {ef: 320, rerank_n: 96, term_eps: 0.15}
+          - {ef: 320, rerank_n: 128}
+          - {ef: 480, rerank_n: 64, term_eps: 0.15}
+          - {ef: 480, rerank_n: 64, term_eps: 0.20}
           - {ef: 480, rerank_n: 128, term_eps: 0.12}
-          - {ef: 640, rerank_n: 128, term_eps: 0.12}
           - {ef: 640, rerank_n: 64, term_eps: 0.20}
           - {ef: 640, rerank_n: 64, term_eps: 0.30}
+          - {ef: 640, rerank_n: 128, term_eps: 0.12}
+          - {ef: 640, rerank_n: 128, term_eps: 0.15}
+          - {ef: 720, rerank_n: 224}
+          - {ef: 900, rerank_n: 160, term_eps: 0.15}
+          - {ef: 1024, rerank_n: 256}
+          - {ef: 1400, rerank_n: 320}
+          - {ef: 1400, rerank_n: 384}
+          - {ef: 2400, rerank_n: 640}
+          - {ef: 3200, rerank_n: 768}
       HNSW-SQ4U-M48-REF1:
         arg_groups:
-        - {m: 48, ef_construction: 400, quantization: sq4u, m0: 96, upper_m: 16, alpha: 1.08,
-          pca_dim: 0, reorder_mode: gorder, k_clusters: 32, emeans_clusters: 256,
+        - {m: 48, ef_construction: 400, quantization: sq4u, m0: 96, alpha: 1.08,
+          pca_dim: 0, reorder_mode: gorder, emeans_clusters: 256,
           shuffle_order: true, refine_passes: 1, refine_alpha: 1.15}
-        query_args: &sq4u-m48-ref1-queries
+        query_args:
         - - {ef: 96, rerank_n: 96}
           - {ef: 128, rerank_n: 128}
           - {ef: 192, rerank_n: 160}
@@ -229,16 +210,16 @@ float:
           - {ef: 384, rerank_n: 256}
       HNSW-SQ4U-M48-FP32:
         arg_groups:
-        - {m: 48, ef_construction: 400, quantization: sq4u, m0: 96, upper_m: 16, pca_dim: 0,
-          reorder_mode: gorder, k_clusters: 32, emeans_clusters: 256, fp32_rerank: true}
+        - {m: 48, ef_construction: 400, quantization: sq4u, m0: 96, pca_dim: 0,
+          reorder_mode: gorder, emeans_clusters: 256, fp32_rerank: true}
         query_args: &sq4u-m48-fp32-queries
         - - {ef: 768, rerank_n: 512}
           - {ef: 1280, rerank_n: 640}
       HNSW-SQ4U-M64-EM256:
         arg_groups:
-        - {m: 64, ef_construction: 500, quantization: sq4u, m0: 128, upper_m: 16, pca_dim: 0,
-          reorder_mode: gorder, k_clusters: 32, emeans_clusters: 256, quantized_build: true}
-        query_args: &sq4u-m64-em256-queries
+        - {m: 64, ef_construction: 500, quantization: sq4u, m0: 128, pca_dim: 0,
+          reorder_mode: gorder, emeans_clusters: 256, quantized_build: true}
+        query_args:
         - - {ef: 160, rerank_n: 48, term_eps: 0.08}
           - {ef: 320, rerank_n: 96, term_eps: 0.12}
           - {ef: 1024, rerank_n: 256}
@@ -255,24 +236,17 @@ float:
           - {ef: 3200, rerank_n: 512}
       HNSW-SQ4U-M64-MIXED42B:
         arg_groups:
-        - {m: 64, ef_construction: 500, quantization: sq4u, m0: 128, upper_m: 16, pca_dim: 0,
-          reorder_mode: gorder, k_clusters: 32, emeans_clusters: 256, sq4u_layout: mixed42b}
-        query_args: &sq4u-m64-mixed42b-queries
+        - {m: 64, ef_construction: 500, quantization: sq4u, m0: 128, pca_dim: 0,
+          reorder_mode: gorder, emeans_clusters: 256, sq4u_layout: mixed42b}
+        query_args:
         - - {ef: 240, rerank_n: 64, term_eps: 0.10}
           - {ef: 320, rerank_n: 96, term_eps: 0.12}
           - {ef: 480, rerank_n: 128, term_eps: 0.12}
-      HNSW-RABITQFS-M48:
-        arg_groups:
-        - {m: 48, ef_construction: 400, quantization: rabitqfs, m0: 96, upper_m: 16,
-          reorder_mode: gorder, k_clusters: 32, emeans_clusters: 256,
-          rabitq_fs_bits: 2, rabitq_fs_dim: 256}
-        query_args: &rabitqfs-m48-queries
-        - - {ef: 96, rerank_n: 64}
       HNSW-PDSQ8-M16:
         arg_groups:
         - {m: 16, ef_construction: 200, quantization: perdim_sq8, m0: 32, alpha: 1.15,
-          reorder_mode: bfs, k_clusters: 32}
-        query_args:
+          reorder_mode: bfs}
+        query_args: &pdsq8-m16-queries
         - - {ef: 12, rerank_n: 12}
           - {ef: 14, rerank_n: 12}
           - {ef: 16, rerank_n: 12}
@@ -286,8 +260,8 @@ float:
       HNSW-PDSQ8-M24:
         arg_groups:
         - {m: 24, ef_construction: 200, quantization: perdim_sq8, m0: 32, alpha: 1.15,
-          reorder_mode: bfs, k_clusters: 32}
-        query_args:
+          reorder_mode: bfs}
+        query_args: &pdsq8-m24-queries
         - - {ef: 12, rerank_n: 12}
           - {ef: 16, rerank_n: 12}
           - {ef: 24, rerank_n: 12}
@@ -306,150 +280,21 @@ float:
     module: ann_benchmarks.algorithms.arcflare
     name: arcflare
     run_groups:
-      HNSW-SQ4U-M24:
-        arg_groups:
-        - {m: 24, ef_construction: 400, quantization: sq4u, m0: 48, upper_m: 16, pca_dim: -1,
-          reorder_mode: gorder, k_clusters: 32}
-        query_args:
-        - - {ef: 16, rerank_n: 16}
-          - {ef: 22, rerank_n: 20}
-          - {ef: 24, rerank_n: 24}
-          - {ef: 32, rerank_n: 28}
-          - {ef: 36, rerank_n: 32}
-          - {ef: 40, rerank_n: 32}
-          - {ef: 64, rerank_n: 40}
-          - {ef: 80, rerank_n: 48}
-          - {ef: 120, rerank_n: 56}
-          - {ef: 200, rerank_n: 64}
-      HNSW-SQ4U-M32:
-        arg_groups:
-        - {m: 32, ef_construction: 400, quantization: sq4u, m0: 64, upper_m: 16, pca_dim: -1,
-          reorder_mode: gorder, k_clusters: 32}
-        query_args:
-        - - {ef: 8, rerank_n: -1}
-          - {ef: 10, rerank_n: -1}
-          - {ef: 12, rerank_n: -1}
-          - {ef: 12, rerank_n: 12}
-          - {ef: 16, rerank_n: 16}
-          - {ef: 20, rerank_n: 20}
-          - {ef: 24, rerank_n: 24}
-          - {ef: 32, rerank_n: 28}
-          - {ef: 40, rerank_n: 32}
-          - {ef: 64, rerank_n: 40}
-          - {ef: 72, rerank_n: 48}
-          - {ef: 80, rerank_n: 48}
-          - {ef: 120, rerank_n: 56}
-          - {ef: 200, rerank_n: 64}
-          - {ef: 320, rerank_n: 80}
-          - {ef: 480, rerank_n: 128}
-          - {ef: 720, rerank_n: 192}
-          - {ef: 1024, rerank_n: 256}
-          - {ef: 1400, rerank_n: 320}
-          - {ef: 64, rerank_n: 48, term_eps: 0.10}
-          - {ef: 120, rerank_n: 64, term_eps: 0.10}
-          - {ef: 200, rerank_n: 96, term_eps: 0.15}
-          - {ef: 320, rerank_n: 128, term_eps: 0.10}
-          - {ef: 320, rerank_n: 128, term_eps: 0.15}
-      HNSW-SQ4U-M32-MIXED42B:
-        arg_groups:
-        - {m: 32, ef_construction: 400, quantization: sq4u, m0: 64, upper_m: 16, pca_dim: 0,
-          reorder_mode: gorder, k_clusters: 32, emeans_clusters: 256, sq4u_layout: mixed42b}
-        query_args:
-        - - {ef: 10, rerank_n: -1}
-          - {ef: 16, rerank_n: 16}
-          - {ef: 32, rerank_n: 32}
-          - {ef: 64, rerank_n: 64}
-      HNSW-SQ4U-M48:
-        arg_groups:
-        - {m: 48, ef_construction: 400, quantization: sq4u, m0: 96, upper_m: 16, pca_dim: 0,
-          reorder_mode: gorder, k_clusters: 32}
-        query_args:
-        - - {ef: 200, rerank_n: 48, term_eps: 0.10}
-          - {ef: 200, rerank_n: 48, term_eps: 0.12}
-          - {ef: 200, rerank_n: 48, term_eps: 0.15}
-          - {ef: 200, rerank_n: 64, term_eps: 0.12}
-          - {ef: 280, rerank_n: 48, term_eps: 0.15}
-          - {ef: 320, rerank_n: 96, term_eps: 0.12}
-          - {ef: 320, rerank_n: 96, term_eps: 0.15}
-          - {ef: 480, rerank_n: 64, term_eps: 0.15}
-          - {ef: 480, rerank_n: 64, term_eps: 0.20}
-          - {ef: 480, rerank_n: 128, term_eps: 0.12}
-          - {ef: 480, rerank_n: 128, term_eps: 0.15}
-          - {ef: 640, rerank_n: 64, term_eps: 0.20}
-          - {ef: 640, rerank_n: 128, term_eps: 0.12}
-          - {ef: 640, rerank_n: 128, term_eps: 0.15}
-          - {ef: 900, rerank_n: 160, term_eps: 0.15}
-          - {ef: 160, rerank_n: 80}
-          - {ef: 320, rerank_n: 128}
-          - {ef: 480, rerank_n: 160}
-          - {ef: 720, rerank_n: 224}
-          - {ef: 1024, rerank_n: 256}
-          - {ef: 1400, rerank_n: 320}
-          - {ef: 1400, rerank_n: 384}
-          - {ef: 2400, rerank_n: 640}
-          - {ef: 3200, rerank_n: 768}
-      HNSW-SQ4U-M48-EM256:
-        arg_groups:
-        - {m: 48, ef_construction: 400, quantization: sq4u, m0: 96, upper_m: 16, pca_dim: 0,
-          reorder_mode: gorder, k_clusters: 32, emeans_clusters: 256}
-        query_args: *sq4u-m48-em256-queries
-      HNSW-SQ4U-M48-REF1:
-        arg_groups:
-        - {m: 48, ef_construction: 400, quantization: sq4u, m0: 96, upper_m: 16, alpha: 1.08,
-          pca_dim: 0, reorder_mode: gorder, k_clusters: 32, emeans_clusters: 256,
-          shuffle_order: true, refine_passes: 1, refine_alpha: 1.15}
-        query_args: *sq4u-m48-ref1-queries
       HNSW-SQ4U-M48-FP32:
         arg_groups:
-        - {m: 48, ef_construction: 400, quantization: sq4u, m0: 96, upper_m: 16, pca_dim: 0,
-          reorder_mode: gorder, k_clusters: 32, emeans_clusters: 256, fp32_rerank: true}
+        - {m: 48, ef_construction: 400, quantization: sq4u, m0: 96, pca_dim: 0,
+          reorder_mode: gorder, emeans_clusters: 256, fp32_rerank: true}
         query_args: *sq4u-m48-fp32-queries
-      HNSW-SQ4U-M64-EM256:
-        arg_groups:
-        - {m: 64, ef_construction: 500, quantization: sq4u, m0: 128, upper_m: 16, pca_dim: 0,
-          reorder_mode: gorder, k_clusters: 32, emeans_clusters: 256, quantized_build: true}
-        query_args: *sq4u-m64-em256-queries
-      HNSW-SQ4U-M64-MIXED42B:
-        arg_groups:
-        - {m: 64, ef_construction: 500, quantization: sq4u, m0: 128, upper_m: 16, pca_dim: 0,
-          reorder_mode: gorder, k_clusters: 32, emeans_clusters: 256, sq4u_layout: mixed42b}
-        query_args: *sq4u-m64-mixed42b-queries
-      HNSW-RABITQFS-M48:
-        arg_groups:
-        - {m: 48, ef_construction: 400, quantization: rabitqfs, m0: 96, upper_m: 16,
-          reorder_mode: gorder, k_clusters: 32, emeans_clusters: 256,
-          rabitq_fs_bits: 2, rabitq_fs_dim: 256}
-        query_args: *rabitqfs-m48-queries
       HNSW-PDSQ8-M16:
         arg_groups:
         - {m: 16, ef_construction: 200, quantization: perdim_sq8, m0: 32, alpha: 1.15,
-          reorder_mode: bfs, k_clusters: 32}
-        query_args:
-        - - {ef: 12, rerank_n: 12}
-          - {ef: 14, rerank_n: 12}
-          - {ef: 16, rerank_n: 12}
-          - {ef: 20, rerank_n: 12}
-          - {ef: 24, rerank_n: 12}
-          - {ef: 32, rerank_n: 12}
-          - {ef: 40, rerank_n: 12}
-          - {ef: 80, rerank_n: 12}
-          - {ef: 120, rerank_n: 12}
-          - {ef: 200, rerank_n: 12}
+          reorder_mode: bfs}
+        query_args: *pdsq8-m16-queries
       HNSW-PDSQ8-M24:
         arg_groups:
         - {m: 24, ef_construction: 200, quantization: perdim_sq8, m0: 32, alpha: 1.15,
-          reorder_mode: bfs, k_clusters: 32}
-        query_args:
-        - - {ef: 12, rerank_n: 12}
-          - {ef: 16, rerank_n: 12}
-          - {ef: 24, rerank_n: 12}
-          - {ef: 40, rerank_n: 12}
-          - {ef: 80, rerank_n: 12}
-          - {ef: 120, rerank_n: 12}
-          - {ef: 200, rerank_n: 12}
-          - {ef: 320, rerank_n: 48}
-          - {ef: 512, rerank_n: 96}
-          - {ef: 800, rerank_n: 160}
+          reorder_mode: bfs}
+        query_args: *pdsq8-m24-queries
 bit:
   jaccard:
   - base_args: ['@metric']
@@ -463,33 +308,33 @@ bit:
         arg_groups:
         - {R: 32, nn_k: 64, alpha: 1.2, nnd_iters: 12}
         query_args:
-        - - {ef: 16, rerank: 0}
-          - {ef: 24, rerank: 0}
-          - {ef: 32, rerank: 0}
+        - - {ef: 16}
+          - {ef: 24}
+          - {ef: 32}
       R-48:
         arg_groups:
         - {R: 48, nn_k: 64, alpha: 1.2, nnd_iters: 12}
         query_args:
-        - - {ef: 16, rerank: 0}
-          - {ef: 24, rerank: 0}
-          - {ef: 32, rerank: 0}
-          - {ef: 48, rerank: 0}
-          - {ef: 64, rerank: 0}
-          - {ef: 128, rerank: 0}
-          - {ef: 192, rerank: 0}
-          - {ef: 256, rerank: 0}
+        - - {ef: 16}
+          - {ef: 24}
+          - {ef: 32}
+          - {ef: 48}
+          - {ef: 64}
+          - {ef: 128}
+          - {ef: 192}
+          - {ef: 256}
       R-64:
         arg_groups:
         - {R: 64, nn_k: 96, alpha: 1.2, nnd_iters: 12}
         query_args:
-        - - {ef: 16, rerank: 0}
-          - {ef: 24, rerank: 0}
-          - {ef: 32, rerank: 0}
-          - {ef: 48, rerank: 0}
-          - {ef: 64, rerank: 0}
-          - {ef: 96, rerank: 0}
-          - {ef: 128, rerank: 0}
-          - {ef: 192, rerank: 0}
-          - {ef: 256, rerank: 0}
-          - {ef: 384, rerank: 0}
-          - {ef: 512, rerank: 0}
+        - - {ef: 16}
+          - {ef: 24}
+          - {ef: 32}
+          - {ef: 48}
+          - {ef: 64}
+          - {ef: 96}
+          - {ef: 128}
+          - {ef: 192}
+          - {ef: 256}
+          - {ef: 384}
+          - {ef: 512}
