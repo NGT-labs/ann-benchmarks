@@ -124,6 +124,17 @@ class ArcFlare(BaseANN):
             k_clusters=int(self.method_param.get("k_clusters", 32)),
             n_entry_points=int(self.method_param.get("n_entry_points", 8)),
             n_cluster_seeds=int(self.method_param.get("n_cluster_seeds", 32)),
+            emeans_clusters=int(self.method_param.get("emeans_clusters", 0)),
+            sq4u_layout=str(self.method_param.get("sq4u_layout", "uniform4b")),
+            coloc_ram_cap_bytes=int(self.method_param.get("coloc_ram_cap_bytes", 0)),
+            rabitq_fs_bits=int(self.method_param.get("rabitq_fs_bits", 0)),
+            rabitq_fs_dim=int(self.method_param.get("rabitq_fs_dim", 0)),
+            quantized_build=bool(self.method_param.get("quantized_build", False)),
+            shuffle_order=bool(self.method_param.get("shuffle_order", False)),
+            refine_passes=int(self.method_param.get("refine_passes", 0)),
+            refine_alpha=float(self.method_param.get("refine_alpha", 1.15)),
+            refine_efc=int(self.method_param.get("refine_efc", 0)),
+            fp32_rerank=bool(self.method_param.get("fp32_rerank", False)),
         )
         self.index = arcflare.Index(
             dimension=dim,
@@ -152,6 +163,7 @@ class ArcFlare(BaseANN):
                 n_cluster_seeds=int(qa.get("n_cluster_seeds", 0)),
                 presort_seed_mult=int(qa.get("presort_seed_mult", 0)),
                 scan_reorder=int(qa.get("scan_reorder", -1)),
+                adaptive_stop=float(qa.get("adaptive_stop", 0.0)),
             ),
         )
 
